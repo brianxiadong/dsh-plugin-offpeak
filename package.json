@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-offpeak",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DeepSeek Harness plugin: defer peak-hour tasks to DeepSeek's off-peak (half-price) billing window",
   "type": "module",
   "main": "src/index.js",
