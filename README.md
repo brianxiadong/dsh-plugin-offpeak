@@ -13,29 +13,25 @@
 
 ## 安装
 
+一条命令（本包声明了 `dsh.bundle`，安装即自动挂载，无需手动改 patch）：
+
 ```sh
-dsh plugin --profile web add -w /path/to/dsh-plugin-offpeak   # 或发布后用包名
+dsh plugin --profile web add -w "github:brianxiadong/dsh-plugin-offpeak"
 ```
 
-然后在 `$DSH_HOME/profiles/web/cordis.patch.yml` 中插入：
+重启 `dsh web`，启动日志出现 `[offpeak] active — peak windows …` 即生效。
 
-```yaml
-- insert:
-    - id: offpeak
-      name: dsh-plugin-offpeak
-```
-
-重启 `dsh web`，启动日志出现 `offpeak: active — peak windows …` 即生效。
+本地开发时用路径安装：`dsh plugin --profile web add -w /path/to/dsh-plugin-offpeak`。
 
 ## 配置
 
+在 `$DSH_HOME/profiles/web/cordis.patch.yml`（用户层，叠加在 bundle 层之上）中按 id 覆盖：
+
 ```yaml
-- insert:
-    - id: offpeak
-      name: dsh-plugin-offpeak
-      config:
-        peakWindows: ['09:00-12:00', '14:00-18:00']  # 高峰窗口，HH:MM-HH:MM，不支持跨零点
-        timeZone: Asia/Shanghai                       # 判定时区
+- id: offpeak
+  config:
+    peakWindows: ['09:00-12:00', '14:00-18:00']  # 高峰窗口，HH:MM-HH:MM，不支持跨零点
+    timeZone: Asia/Shanghai                       # 判定时区
 ```
 
 计费规则如有调整，改 `peakWindows` 即可，无需改代码。

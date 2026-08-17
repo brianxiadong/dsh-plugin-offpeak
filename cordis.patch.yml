@@ -1,0 +1,5 @@
+# Bundle layer exported by dsh-plugin-offpeak: mounts the plugin when this
+# package is added to a profile (dsh plugin --profile <name> add ...).
+- insert:
+    - id: offpeak
+      name: dsh-plugin-offpeak
